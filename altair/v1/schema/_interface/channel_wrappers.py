@@ -242,17 +242,17 @@ class PositionChannel(schema.PositionChannelDef):
         super(PositionChannel, self).__init__(**kwargs)
 
     def _finalize(self, **kwargs):
-        """Finalize object: this involves inferring types if necessary"""
-        # parse the shorthand to extract the field, type, and aggregate
-        for key, val in parse_shorthand(self.shorthand).items():
-            setattr(self, key, val)
+
+        super(PositionChannel, self)._finalize(**kwargs)
 
         # infer the type if not already specified
         if self.type is jst.undefined:
             data = kwargs.get('data', jst.undefined)
             if isinstance(data, pd.DataFrame) and self.field in data:
                 self.type = infer_vegalite_type(data[self.field])
-
-        super(PositionChannel, self)._finalize(**kwargs)
+        """Finalize object: this involves inferring types if necessary"""
+        # parse the shorthand to extract the field, type, and aggregate
+        for key, val in parse_shorthand(self.shorthand).items():
+            setattr(self, key, val)
 
 

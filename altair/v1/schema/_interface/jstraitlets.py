@@ -124,8 +124,8 @@ class JSONHasTraits(T.HasTraits):
     @classmethod
     def from_dict(cls, dct, **kwargs):
         """Initialize an instance from a (nested) dictionary"""
-        Visitor = cls._converter_registry.get('from_dict', FromDict)
-        return Visitor().clsvisit(cls, dct, **kwargs)
+        """TODO: Implement this function"""
+        pass
 
     def to_dict(self, **kwargs):
         """Output a (nested) dict encoding the contents of this instance"""

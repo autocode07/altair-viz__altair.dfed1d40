@@ -50,7 +50,7 @@ class FromDict(jst.FromDict):
     clsvisit_FacetedChart = _clsvisit_with_data
 
 
-class ToPython(jst.ToPython):
+class ToPython():
     def visit_list(self, obj, *args, **kwargs):
         return [self.visit(o) for o in obj]
         kwds = {k: getattr(obj, k) for k in obj.traits()
